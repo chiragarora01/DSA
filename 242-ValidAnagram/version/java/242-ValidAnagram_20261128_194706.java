@@ -1,0 +1,22 @@
+// Last updated: 28/11/2026, 7:47:06 pm
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        int[] c = new int[26];
+        Arrays.fill(c,0);
+
+        for(int i=0;i<s.length();i++){
+            c[s.charAt(i)-'a']++;
+        }
+
+        for(int i=0;i<t.length();i++){
+            c[t.charAt(i)-'a']--;
+        }
+
+        for(int i=0;i<26;i++){
+            if(c[i]!=0)
+                return false;
+        }
+
+        return true;
+    }
+}
